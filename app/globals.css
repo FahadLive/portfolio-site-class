@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,300..700;1,300..700&family=Pacifico&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #FAF6F0; /* Cozy Warm Cream */
+  --foreground: #2D2422; /* Cozy Espresso/Charcoal */
+  --cozy-red: #C84B31; /* Cozy Warm Crimson Red */
+  --cozy-red-hover: #A63822;
+  --cozy-red-light: #F7EAE6;
+  --cozy-green: #4E6E58; /* Cozy Sage Green for Kerala */
+  --cozy-green-hover: #3C5443;
+  --cozy-amber: #D97706; /* Cozy Lamp Flame Amber */
+  --card-bg: #FFFFFF;
+  --border-color: #E6DFD5;
+  --font-whimsical: 'Fredoka', cursive, system-ui;
+  --font-cozy: 'Nunito', sans-serif;
+  --font-cursive: 'Pacifico', cursive;
+}
+
+/* Cozy Dark Mode (activated manually via lamp toggle, or respects preferences if desired, but we will support a custom theme class for lamp toggle) */
+.dark-theme {
+  --background: #1A1514; /* Deep Night Espresso */
+  --foreground: #F5EFEB; /* Soft Creamy White */
+  --cozy-red: #E05A47; /* Slightly brighter warm red for contrast */
+  --cozy-red-hover: #F07E6D;
+  --cozy-red-light: #2D211F;
+  --cozy-green: #7B9B85;
+  --cozy-green-hover: #98B5A1;
+  --card-bg: #251D1C;
+  --border-color: #382C29;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-cozy);
+  --font-whimsical: var(--font-whimsical);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-cozy);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-whimsical);
+  color: var(--cozy-red);
+}
+
+/* Cozy Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cozy-red);
+}
+
